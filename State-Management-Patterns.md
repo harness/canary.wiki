@@ -145,4 +145,67 @@ const PageA = () => {
 
 # Comparison & Recommendation
 
-[wip]
+<table>
+  <tr>
+    <th>Approach</th>
+    <th>Pros</th>
+    <th>Cons</th>
+    <th>Best Use Case</th>
+  </tr>
+  <tr>
+    <td><b>Centralized Store Approach</b></td>
+    <td>
+      - Global consistency <br>
+      - Avoids API duplication (in theory).
+    </td>
+    <td>
+      - Synchronization issues, hard to figure out if we have stale data. <br>
+      - Can lead to unnecessary re-renders, requiring manual optimization via <code>useMemo</code>, etc. <br>
+      - Defeats the purpose of a store if API calls are still needed to prevent desync. <br>
+      - Harder to debug as multiple places are updating and reading from the store.
+    </td>
+    <td>
+      - When multiple pages must always reflect the same data AND there is a single source of truth for the data which does not need to be updated across pages. <br>
+      - <i>Genuine use cases for this are rare.</i> <br>
+      - <b>Eg.</b> Current user info, which is fetched once per session and displayed on all pages.
+    </td>
+  </tr>
+  <tr>
+    <td><b>View-Model Approach (Per-Page State Management)</b></td>
+    <td>
+      - Each page manages its own state, avoiding sync issues. <br>
+      - Greater flexibility as each page controls its own data. <br>
+      - Can be implemented trivially in local <code>React.State</code>, only requiring solutions like Zustand for complex views with multiple data sources.
+    </td>
+    <td>
+      - Potential for increased code duplication as each page makes its own API calls, which may be a non-trivial amount of repeated code. <br>
+      - Potential for inconsistent business logic across different pages. <br>
+      - Potential for frequent re-renders, but this can be avoided via Zustand stores for complex screens.
+    </td>
+    <td>
+      - When different pages require their own state and should not interfere with each other. <br>
+      - <i>This model should meet 80-90% of your needs where each page just manages its own state and related business logic.</i> <br>
+      - <b>Eg.</b> Tag List can just store an array of Tags in local state. <br>
+      RepoSummary can create a Zustand store to combine data from 5-6 APIs and selectively render parts of the screen.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Encapsulated Component Approach (Render Prop Pattern)</b></td>
+    <td>
+      - Self-contained logic simplifies reuse. <br>
+      - No risk of global state sync issues. <br>
+      - Each page can use it without worrying about managing state. <br>
+      - Reduces boilerplate setup on each page. <br>
+      - Reduces re-renders on each page.
+    </td>
+    <td>
+      - Less control over fine-tuning state management for specific page needs. <br>
+      - Might introduce prop drilling if many props are required. <br>
+      - Views are not “pure” anymore as they can require parts of it to be passed in via render props.
+    </td>
+    <td>
+      - When the same logic needs to be reused across pages while maintaining independence. <br>
+      - <b>Eg.</b> Very effective in specialized use cases such as branch-selector, connectors, etc.
+    </td>
+  </tr>
+</table>
