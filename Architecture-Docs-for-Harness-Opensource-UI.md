@@ -1,1 +1,0 @@
-Welcome to the architecture docs wiki for Harness Opensource UI; aka Canary UI!
