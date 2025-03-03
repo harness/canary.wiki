@@ -6,7 +6,7 @@ While the discussion revolves around the Branch Selector, the insights apply to 
 
 **Centralized Store Approach (Current Implementation)** – The branch selector component retrieves data from a centralized store that is shared across multiple pages (data-model approach). Each page updates this global store, ensuring consistency but leading to synchronization issues and redundant API calls. In cases where a page utilizes incorrect logic to update the store or simply forgets to refresh stale data, it may lead to inconsistencies across pages, resulting in outdated selections, unexpected UI behavior, or unnecessary re-renders.
 
-**View-Model Approach (Per-Page State Management)** – Instead of relying on a shared store, each page independently manages its own branch selector state and business logic. The page sets up its own store and passes the relevant data down to the branch selector component, reducing synchronization issues but requiring more repeated setup across pages.
+**View-Model Approach (Per-Page State Management)** – Implements the industry-standard [MVVM pattern](https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm); Instead of relying on a shared store, each page independently manages its own branch selector state and business logic. The page sets up its own store and passes the relevant data down to the branch selector component, reducing synchronization issues but requiring more repeated setup across pages.
 
 **Encapsulated Component Approach (Render Prop Pattern)** – The branch selector is designed as a self-contained component that encapsulates all API calls and business logic. Pages can simply import and use it as a render prop, keeping logic centralized while ensuring each instance remains independent and in sync.
 
