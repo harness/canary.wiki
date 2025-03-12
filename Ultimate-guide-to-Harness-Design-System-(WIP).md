@@ -7,7 +7,7 @@
 
 The design tokens form the foundation of our design system, providing consistent variables for colors, typography, spacing, and other visual elements across our applications.
 
-**### Design system links (read it in the same order for better understanding):**
+## Design system links (read it in the same order for better understanding):
 > 
 > ***Read these resources in sequence for a comprehensive understanding of the design system.*** **Each link builds upon concepts from the previous ones.**
 * [Understanding Design Tokens](https://github.com/harness/canary/wiki/Intro-to-Design-tokens)
