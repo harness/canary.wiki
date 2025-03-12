@@ -11,7 +11,7 @@ The design tokens form the foundation of our design system, providing consistent
 > 
 > ***Read these resources in sequence for a comprehensive understanding of the design system.*** **Each link builds upon concepts from the previous ones.**
 * [Understanding Design Tokens](https://github.com/harness/canary/wiki/Intro-to-Design-tokens)
-* [Harness design tokens folder structure](https://github.com/harness/canary/wiki/Harness-Design-System-folder-structure)
+* [Harness design tokens folder structure](https://github.com/harness/canary/wiki/Harness-Design-tokens-folder-structure)
 * [Building Design System](https://github.com/harness/canary/wiki/Building-Harness-Design-System)
 
 ## Usage Guidelines
