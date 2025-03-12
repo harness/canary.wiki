@@ -1,4 +1,7 @@
-# Design System Documentation: Design Tokens
+# Harness Design System Documentation
+
+<img width="928" alt="image" src="https://github.com/user-attachments/assets/dd497d73-bdce-4446-9e7e-294efe767083" />
+
 
 ## Overview
 
