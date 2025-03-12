@@ -4,6 +4,9 @@
 
 The design tokens form the foundation of our design system, providing consistent variables for colors, typography, spacing, and other visual elements across our applications. These tokens are organized in a structured manner within the `design-tokens` folder.
 
+### Recommended articles to read for better understanding
+* [Understanding Design Tokens](https://github.com/harness/canary/wiki/Intro-to-Design-tokens)
+
 ## Folder Structure
 
 ### Root Files
