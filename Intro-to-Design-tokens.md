@@ -2,6 +2,8 @@
 
 Design tokens are named variables storing visual attributes that ensure cross-platform consistency in design systems.
 
+Suggested tool to understand design token: [designtokens.fyi](https://designtokens.fyi/)
+
 ## Design Tokens:
 
 Design tokens are a methodology for expressing design decisions in a platform-agnostic way. They serve as a single source of truth for our design system's visual properties such as:
