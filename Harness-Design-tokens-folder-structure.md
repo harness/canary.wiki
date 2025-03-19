@@ -1,6 +1,6 @@
 ## Folder Structure
 
-Design tokens are organized in a structured manner within the `packages/ui/design-tokens` folder.
+Design tokens are organized in a structured manner within the `packages/core-design-system/design-tokens` folder.
 
 ### Root Files
 
