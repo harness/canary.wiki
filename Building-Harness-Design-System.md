@@ -4,9 +4,19 @@
 
 The `packages/core-design-system/scripts` folder contains the essential build system that transforms our design tokens into CSS custom properties (variables). This conversion process is critical for making our design system accessible to the front-end implementation.
 
+```mermaid
+flowchart LR
+    A["Token Sources (Core, Brand, Mode)"] --> B["Token Transformation"]
+    B --> C["Build System (Style Dictionary & @token-studio)"]
+    C --> D["Output (CSS/TypeScript)"]
+    D --> E["UI Packages & Applications"]
+```
+
 ## Key Components
 
 ### Build System Files
+
+
 
 - **build.js**: The main orchestration script that processes design tokens and converts them to CSS variables. It leverages Token Studio's transformation capabilities and Style Dictionary to generate the appropriate CSS files.
 
