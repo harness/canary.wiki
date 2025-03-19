@@ -2,31 +2,32 @@
 
 ## Overview
 
-The `export-tokens` folder contains the essential build system that transforms our design tokens into CSS custom properties (variables). This conversion process is critical for making our design system accessible to the front-end implementation.
+The `packages/core-design-system/scripts` folder contains the essential build system that transforms our design tokens into CSS custom properties (variables). This conversion process is critical for making our design system accessible to the front-end implementation.
 
 ## Key Components
 
 ### Build System Files
 
-- **[build.js](cci:7://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/build.js:0:0-0:0)**: The main orchestration script that processes design tokens and converts them to CSS variables. It leverages Token Studio's transformation capabilities and Style Dictionary to generate the appropriate CSS files.
+- **build.js**: The main orchestration script that processes design tokens and converts them to CSS variables. It leverages Token Studio's transformation capabilities and Style Dictionary to generate the appropriate CSS files.
 
-- **[sd-file-generators.js](cci:7://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/sd-file-generators.js:0:0-0:0)**: Utility module that defines file generation strategies for different token types. It contains two main functions:
-  - [generateCoreFiles()](cci:1://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/sd-file-generators.js:5:0-39:1): Creates CSS files for core design tokens (typography, spacing, etc.)
+- **sd-file-generators.js**: Utility module that defines file generation strategies for different token types. It contains two main functions:
+
+  - `generateCoreFiles()`: Creates CSS files for core design tokens (typography, spacing, etc.)
   - `generateThemeFiles()`: Creates CSS files for theme-specific tokens (light mode, dark mode, etc.)
 
-- **[sd-filters.js](cci:7://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/sd-filters.js:0:0-0:0)**: Contains filtering functions that determine which tokens should be included in specific output files. These filters help organize tokens by category:
+- **sd-filters.js**: Contains filtering functions that determine which tokens should be included in specific output files. These filters help organize tokens by category:
   - Core tokens filter
   - Color tokens filter
   - Breakpoint tokens filter
   - Component tokens filter
   - Semantic tokens filter
 
-- **[constants.js](cci:7://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/constants.js:0:0-0:0)**: Centralizes configuration values such as:
+- **constants.js**: Centralizes configuration values such as:
   - Output file paths for generated CSS files
-  - CSS variable prefix (`canary` in our system)
+  - CSS variable prefix (`DESIGN_SYSTEM_PREFIX` variable contains the value)
   - Design system root directory paths
 
-- **[complete-log.js](cci:7://file:///Users/pranesh/Documents/canaryNew/packages/ui/export-tokens/complete-log.js:0:0-0:0)**: Helper utility for consistent logging during the build process.
+- **complete-log.js**: Helper utility for consistent logging during the build process.
 
 ## Technical Implementation
 
@@ -38,15 +39,19 @@ The build process uses two primary npm packages:
 
 ## Generated Output
 
-The build system generates several CSS files in the `src/styles/design-system` directory:
+The build system generates several CSS files in the `src/styles/` directory:
 
 - **`core.css`**: Contains base design tokens like typography, spacing, and dimensions
 - **`colors.css`**: Contains all color tokens transformed from LCH format
 - **`breakpoint.css`**: Contains responsive design breakpoint tokens
 - **`components.css`**: Contains component-specific design tokens
-- **`index.css`**: Entry point that imports all other CSS files
 
-Each file contains CSS custom properties with the prefix `--canary-` followed by the token path.
+Theme based files:
+
+- **`oss.css`**: Entry point that imports all themes for OSS edition.
+- **`enterprise.css`**: Entry point that imports all themes for enterprise edition (Harness).
+
+Each file contains CSS custom properties with the prefix `--cn-` followed by the token path.
 
 ## Usage
 
@@ -54,7 +59,7 @@ To transform design tokens into CSS variables:
 
 1. Run the build command:
 ```bash
-pnpm build:styles
+pnpm build
 ```
 2. This command:
 * Clears the existing design system CSS files
@@ -74,7 +79,7 @@ pnpm build:styles
 7. Create an index file that imports all generated CSS files
 
 ## Best Practices
-* Always run `pnpm build:styles` after updating changes to design tokens
+* Always run `pnpm build` after updating changes to design tokens
 * Do not update the design tokens manually. The UX team will handle all token updates themselves.
 * Use the generated CSS variables in components. Hardcoded/Arbitrary values should not be used.
 * When adding new token types, update the appropriate filter in `sd-filters.js`
