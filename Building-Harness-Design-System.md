@@ -84,7 +84,6 @@ pnpm build
 * Use the generated CSS variables in components. Hardcoded/Arbitrary values should not be used.
 * When adding new token types, update the appropriate filter in `sd-filters.js`
 
-
 > **⚠️ IMPORTANT NOTE:**
 > 
-> ***Do not update the design tokens manually.*** **The UX team will handle all token updates themselves.** The build process (`pnpm build:styles`) should only be run after the UX team has made their changes to the design tokens.
+> ***Do not update the design tokens manually.*** **The UX team will handle all token updates themselves.** The build process (`pnpm build`) should only be run after the UX team has made their changes to the design tokens.
