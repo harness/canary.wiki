@@ -50,3 +50,63 @@ The `mode` folder contains theme variations for different visual modes:
   - Dimmer mode for reduced brightness
   - Color blindness accommodations (deuteranopia, protanopia, tritanopia)
 - These files ensure the design system is accessible to users with different visual needs
+
+<hr />
+
+## `core-design-system` files architecture:
+
+
+```
+core-design-system/
+├── src/
+│   ├── styles/                # Generated CSS output
+│   │   ├── core.css           # Core design tokens
+│   │   ├── components.css     # Component-specific tokens
+│   │   ├── colors.css         # Color tokens
+│   │   ├── breakpoint.css     # Responsive breakpoints
+│   │   ├── core-imports.css   # Main import file
+│   │   ├── [theme files].css  # Theme-specific CSS files
+│   │   ├── enterprise.css     # Enterprise-specific imports
+│   │   └── oss.css            # OSS-specific imports
+│   │
+│   └── styles-esm/            # Generated TypeScript output
+│       ├── core.ts            # Core design tokens in TS
+│       ├── components.ts      # Component tokens in TS
+│       ├── colors.ts          # Color tokens in TS
+│       ├── breakpoint.ts      # Breakpoint information in TS
+│       ├── index.ts           # Main exports file
+│       └── [theme files].ts   # Theme-specific TS files
+├── scripts/                   # Build system
+│   ├── build.js               # Main build script
+│   ├── constants.js           # Shared constants
+│   ├── sd-file-generators.js  # Style Dictionary file generators
+│   ├── sd-filters.js          # Token filtering functions
+│   └── complete-log.js        # Logging utilities
+└── design-tokens/             # Source token files
+    └── [token structure]      # As detailed above
+```
+
+<hr />
+
+## `design-tokens` files architecture:
+
+```
+design-tokens/
+├── $themes.json           # Theme configuration and permutations
+├── core/                  # Core design tokens
+│   ├── colors_lch.json    # Base color definitions
+│   ├── dimensions.json    # Spacing, sizing constants
+│   └── typography.json    # Typography tokens
+├── brand/                 # Brand-specific tokens
+│   ├── gitness.json       # Gitness brand tokens
+│   └── harness.json       # Harness brand tokens
+├── mode/                  # Theme mode tokens
+│   ├── light.json         # Light mode tokens
+│   ├── dark.json          # Dark mode tokens
+├── breakpoint/            # Responsive breakpoints
+└── components/            # Component-specific tokens
+    ├── button.json
+    ├── tag.json
+    └── [other components]
+```
+
