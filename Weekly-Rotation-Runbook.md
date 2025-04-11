@@ -11,6 +11,6 @@
    - Sample PR for reference [PR #3349](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/module/code/orgs/PROD/projects/Harness_Commons/repos/harness-code/pulls/3349).
 
 3. **Update Dockerfiles**  
-   - Update the selected tag in both:  
+   Update the selected tag in both:  
      - `Dockerfile`  
      - `Dockerfile.alpine`
