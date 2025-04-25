@@ -29,8 +29,6 @@ Run the [Branching_AND_Release](https://harness0.harness.io/ng/account/l7B_kbSEQ
 
 💡 **Tip**: See the [Sample Execution](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness/pipelines/Branching_AND_Release/executions/ThhksrOsTTqseqzqLfS0LQ/inputs?connectorRef=org.harnessplinfra&repoName=harness-pl-infra&branch=master&storeType=REMOTE&stage=uoAZv_mlQB-jc-W0RqSn6g) for correct pipeline inputs to specify for `platform-ui` service.
 
----
-
 ### 2. Pipeline Input Options
 
 You can run the above pipeline with the following input values for `Services`:
