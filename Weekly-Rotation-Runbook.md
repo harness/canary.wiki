@@ -15,6 +15,8 @@
      - `Dockerfile`  
      - `Dockerfile.alpine`
 
+---
+
 ## [platformUI](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/module/code/orgs/PROD/projects/Harness_Commons/repos/platformUI) MFE Upgrade
 
 ### 1. Create Release Branch and Deploy to QA
