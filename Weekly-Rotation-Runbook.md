@@ -2,7 +2,7 @@
 
 ### Bump Canary UI Version in Code Service
 
-**Steps:**
+**Steps to follow**
 
 1. **Pick the Latest Canary Tag**: Visit [[Docker Hub - opensource-ui](https://hub.docker.com/r/harness/opensource-ui/tags)](https://hub.docker.com/r/harness/opensource-ui/tags) and pick the latest tag for Canary Micro front-end, matching the pattern `mfe.alpha.x`.
 
@@ -16,8 +16,6 @@
      - `Dockerfile.alpine`
 
 ## [platformUI](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/module/code/orgs/PROD/projects/Harness_Commons/repos/platformUI) MFE Upgrade
-
----
 
 ### 1. Create Release Branch and Deploy to QA
 
@@ -39,4 +37,3 @@ You can run the above pipeline with the following input values for `Services`:
 - `platform-ui@<:branch-name>`
 
 > Specifying the `Release_Type` as `MINOR` will create a `PATCH` version — and so on depending on the chosen release type.
-
