@@ -14,6 +14,8 @@ We should aim to support both APIs for our complex components.
 ## Composition API (Low-Level)
 
 Used when consumers require full control over rendering, layout, and component structure.
+Prefer giving small components, independent of business logic.
+Allow user to compose them as needed, combining few or all provided components.
 
 **Example:**
 ```tsx
@@ -37,6 +39,7 @@ Used when consumers require full control over rendering, layout, and component s
 ## Builder Pattern API (High-Level)
 
 Used for common use cases where simplicity and convention are more valuable than flexibility.
+Prefer strongly typed props over children. Component can encompass small amounts of business logic to reduce developer toil.
 
 **Example:**
 ```tsx
