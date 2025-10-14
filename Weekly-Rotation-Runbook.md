@@ -29,5 +29,3 @@ If all sanity tests pass successfully, the pipeline automatically:
 - Identifies the deployed `platform-ui` service version from QA.
 - Triggers the [**Sign Off**](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness/pipelines/Sign_Off/pipeline-studio/?storeType=REMOTE&connectorRef=&repoName=account.harness-pl-infra&branch=master) pipeline.
 - Deploys the same version to the **Prod (prod0)** environment.
-
-![Platform UI Release Pipeline](https://github.com/user-attachments/assets/9c26d3e1-b8b6-4b1e-878d-9a6f8e199a5e)
