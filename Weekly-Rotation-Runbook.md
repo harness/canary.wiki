@@ -15,12 +15,19 @@
 
 ---
 
-## 🚀 Platform UI MFE Release - Build and Deploy to QA/Prod0
+### 🚀 Platform UI MFE Release — Build & Deploy to QA and Prod0
 
-- Trigger the [platformUIRelease](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness_Commons/pipelines/platform_ui_release/pipeline-studio/?storeType=INLINE&stageId=test) pipeline, which builds and deploys the latest commit SHA from the [platformUI](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/module/code/orgs/PROD/projects/Harness_Commons/repos/platformUI) repository to the QA environment. 
+#### 1. Trigger the Release Pipeline
+Start the [platformUIRelease](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness_Commons/pipelines/platform_ui_release/pipeline-studio/?storeType=INLINE&stageId=test) pipeline. This pipeline builds and deploys the latest commit from the [platformUI](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/module/code/orgs/PROD/projects/Harness_Commons/repos/platformUI) repository to the **QA** environment.
 
-- Once the deployment is complete, verify the changes manually in the `QA` environment.
+#### 2. Run Sanity Tests (Automatic)
+Once the QA deployment is complete, the [Relicx Sanity Test Suite](https://app.relicx.ai/bf729936-a307-4b82-b8e0-5f433a172c88/test-suites) automatically runs against the QA environment to validate the release.
 
-- If the changes appear satisfactory, re-run the [platformUIRelease](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness_Commons/pipelines/platform_ui_release/pipeline-studio/?storeType=INLINE&stageId=test) pipeline with Selective Stage execution, selecting stages `Get Deployed Version` and `Promote and deploy to Prod0`. This will pick up the `platform-ui` service version that was just deployed to `QA` and trigger the [Sign Off](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness/pipelines/Sign_Off/pipeline-studio/?storeType=REMOTE&connectorRef=&repoName=account.harness-pl-infra&branch=master) pipeline for the Prod (`prod0`) deployment. This production environment deployment needs a manual approval.
+#### 3. Promote to Production (prod0)
+If all sanity tests pass successfully, the pipeline automatically:
 
-<img width="1045" height="708" alt="image" src="https://github.com/user-attachments/assets/9c26d3e1-b8b6-4b1e-878d-9a6f8e199a5e" />
+- Identifies the deployed `platform-ui` service version from QA.
+- Triggers the [**Sign Off**](https://harness0.harness.io/ng/account/l7B_kbSEQD2wjrM7PShm5w/all/orgs/PROD/projects/Harness/pipelines/Sign_Off/pipeline-studio/?storeType=REMOTE&connectorRef=&repoName=account.harness-pl-infra&branch=master) pipeline.
+- Deploys the same version to the **Prod (prod0)** environment.
+
+![Platform UI Release Pipeline](https://github.com/user-attachments/assets/9c26d3e1-b8b6-4b1e-878d-9a6f8e199a5e)
